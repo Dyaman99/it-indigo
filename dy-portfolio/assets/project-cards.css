@@ -1,0 +1,143 @@
+.project-shot-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.project-shot-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project-shot-tool .project-shot-image {
+  object-fit: contain;
+  background: #fcf9fb;
+}
+
+.project-shot-details {
+  padding: clamp(1.2rem, 3vw, 1.75rem);
+}
+
+.project-shot-toggle[hidden] { display: none; }
+
+.project-shot-ready {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  background: var(--plum);
+}
+
+.project-shot-ready::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  align-self: start;
+}
+
+.project-shot-ready > .project-shot-image {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.project-shot-ready::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(165deg, rgb(25 17 34 / 84%), rgb(25 17 34 / 96%));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.project-shot-ready > .project-shot-details {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+  align-self: end;
+  margin-bottom: 3.3rem;
+  visibility: hidden;
+  opacity: 0;
+  color: #fffdf9;
+  pointer-events: none;
+}
+
+.project-shot-ready .eyebrow { color: #eee4f6; }
+.project-shot-ready .text-link:focus-visible { outline-color: #f4dfcc; }
+
+.project-shot-toggle {
+  position: absolute;
+  z-index: 3;
+  bottom: .75rem;
+  right: .75rem;
+  padding: .55rem .8rem;
+  border: 1px solid #eee4f6;
+  border-radius: .35rem;
+  background: var(--plum);
+  color: #fffdf9;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.project-shot-toggle:focus-visible {
+  outline: 2px solid #f4dfcc;
+  outline-offset: 2px;
+}
+
+.project-shot-ready[data-expanded="true"]::after,
+.project-shot-ready[data-expanded="true"] > .project-shot-details {
+  visibility: visible;
+  opacity: 1;
+}
+
+.project-shot-ready[data-expanded="true"] > .project-shot-details {
+  pointer-events: auto;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-shot-ready > .project-shot-toggle { display: none; }
+
+  .project-shot-ready > .project-shot-details {
+    visibility: visible;
+    margin-bottom: 0;
+  }
+
+  .project-shot-ready:is(:hover, :focus-within)::after,
+  .project-shot-ready:is(:hover, :focus-within) > .project-shot-details {
+    opacity: 1;
+  }
+
+  .project-shot-ready:is(:hover, :focus-within) > .project-shot-details {
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-shot-ready::after { transition: opacity .28s ease; }
+
+  .project-shot-ready > .project-shot-details {
+    transform: translateY(.55rem);
+    transition: opacity .28s ease, transform .28s ease, visibility 0s linear .28s;
+  }
+
+  .project-shot-ready[data-expanded="true"] > .project-shot-details {
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-shot-ready:is(:hover, :focus-within) > .project-shot-details {
+      transform: none;
+      transition-delay: 0s;
+    }
+  }
+}
