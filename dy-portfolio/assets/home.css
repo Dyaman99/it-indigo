@@ -58,59 +58,42 @@
   letter-spacing: .05em;
 }
 
-.marquee-copy, .marquee-control { display: none; }
+.marquee-copy { display: none; }
 
 @keyframes slide-skills {
   to { transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports selector(.skills-marquee:has(input:checked)) {
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: slide-skills 32s linear infinite;
-    }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: slide-skills 64s linear infinite;
+  }
 
-    .marquee-list {
-      flex: none;
-      flex-wrap: nowrap;
-      justify-content: space-around;
-      min-width: 100vw;
-      padding-inline: 0;
-      gap: 0;
-    }
+  .marquee-list {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    min-width: 100vw;
+    padding-inline: 0;
+    gap: 0;
+  }
 
-    .marquee-list li {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      padding-inline: .85rem;
-      white-space: nowrap;
-    }
+  .marquee-list li {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-inline: .85rem;
+    white-space: nowrap;
+  }
 
-    .marquee-list li::after {
-      content: '';
-      width: .34rem;
-      height: .34rem;
-      background: #86587f;
-      transform: rotate(45deg);
-    }
-
-    .marquee-control {
-      display: flex;
-      gap: .35rem;
-      align-items: center;
-      align-self: stretch;
-      padding-inline: .7rem 1rem;
-      border-left: 1px solid var(--line);
-      cursor: pointer;
-      font-size: .8rem;
-      font-weight: 650;
-    }
-
-    .marquee-control input { margin: 0; accent-color: var(--plum); }
-    .marquee-control input:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
-    .skills-marquee:has(input:checked) .marquee-track { animation-play-state: paused; }
+  .marquee-list li::after {
+    content: '';
+    width: .34rem;
+    height: .34rem;
+    background: #86587f;
+    transform: rotate(45deg);
   }
 }
