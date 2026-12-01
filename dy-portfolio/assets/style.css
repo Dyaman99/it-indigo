@@ -29,8 +29,9 @@ h4 { font-size: 1.55rem; letter-spacing: -.025em; }
 .skip-link:focus { transform: none; }
 .site-header { border-bottom: 1px solid var(--line); }
 .header-inner, .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; min-height: 5.2rem; }
+.header-inner { min-height: 6.8rem; }
 .brand { display: inline-flex; align-items: center; gap: .35rem; text-decoration: none; font-family: var(--serif); font-size: 1.35rem; white-space: nowrap; }
-.brand img { width: 52px; height: 52px; object-fit: contain; transform: scale(1.15); }
+.brand img { width: 5rem; height: 5rem; object-fit: contain; }
 .site-header ul, .site-footer ul { display: flex; flex-wrap: wrap; gap: .3rem 1.45rem; list-style: none; margin: 0; padding: 0; }
 .site-header nav a { display: inline-block; padding: .6rem 0; font-size: .92rem; font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; }
 .site-header nav a:hover, .site-header nav a[aria-current='page'] { border-color: var(--plum); }
@@ -49,7 +50,7 @@ h4 { font-size: 1.55rem; letter-spacing: -.025em; }
 .hero-copy > p:not(.eyebrow, .hero-statement) { max-width: 52ch; color: var(--muted); }
 .hero-photo { margin: 0; }
 .portrait-frame { padding: 1rem; background: var(--lavender); border-radius: 49% 49% .5rem .5rem / 42% 42% .5rem .5rem; }
-.portrait-frame img { width: 100%; height: auto; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: 50% 15%; border-radius: 49% 49% .3rem .3rem / 42% 42% .3rem .3rem; }
+.portrait-frame img { width: 100%; height: auto; aspect-ratio: 4 / 4.85; object-fit: cover; object-position: center top; border-radius: 49% 49% .3rem .3rem / 42% 42% .3rem .3rem; }
 .hero-photo figcaption { padding-top: .65rem; font-size: .86rem; color: var(--muted); text-align: right; }
 .actions, .item-links { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.35rem; }
 .actions { margin: 1.7rem 0 .4rem; }
@@ -134,7 +135,8 @@ h4 { font-size: 1.55rem; letter-spacing: -.025em; }
 .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.35rem; }
 
 @media (max-width: 54rem) {
-  .header-inner { align-items: flex-start; flex-direction: column; padding-block: .6rem; gap: .1rem; }
+  .header-inner { align-items: flex-start; flex-direction: column; padding-block: .65rem; gap: .1rem; min-height: auto; }
+  .brand img { width: 4.25rem; height: 4.25rem; }
   .hero { gap: 2rem; }
 }
 @media (max-width: 42rem) {
