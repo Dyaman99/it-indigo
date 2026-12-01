@@ -1,0 +1,23 @@
+.scroll-to-top {
+  --scroll-top-gap: clamp(1rem, 3vw, 2.5rem);
+  position: fixed;
+  right: max(var(--scroll-top-gap), env(safe-area-inset-right));
+  bottom: calc(max(var(--scroll-top-gap), env(safe-area-inset-bottom)) + var(--footer-overlap, 0px));
+  z-index: 10;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid var(--plum);
+  border-radius: 50%;
+  background: var(--lavender);
+  color: var(--plum);
+  font: 700 1.5rem/1 var(--sans);
+  cursor: pointer;
+}
+
+.scroll-to-top:not([hidden]) { display: grid; place-items: center; }
+.scroll-to-top:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+
+@media print {
+  .scroll-to-top:not([hidden]) { display: none; }
+}
