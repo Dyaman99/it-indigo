@@ -6,7 +6,8 @@
   <meta name="description" content="The web design and development portfolio of Dilasa Yaman, a UA Little Rock student and front-end developer.">
   <title>Dilasa Yaman | Web Design &amp; Development</title>
   <link rel="icon" href="assets/personal-logo-dy.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=da4d7a5">
+  <link rel="stylesheet" href="assets/home.css?v=marquee-loop">
 
 </head>
 <body>
@@ -30,20 +31,52 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero wrap" aria-labelledby="intro-title">
+  <section class="landing" aria-labelledby="landing-title">
+    <div class="wrap landing-inner">
+      <p class="eyebrow hero-label"><span class="accent-line" aria-hidden="true"></span> Web design &amp; development</p>
+      <h1 id="landing-title">Designing Your<br>Place on the Web</h1>
+      <p class="landing-summary">I design and build responsive websites for people and organizations with something to share, giving them a place on the web that others can find and explore from almost anywhere.</p>
+      <a class="button" href="work.html">View my work</a>
+    </div>
+
+    <div class="skills-marquee">
+      <div class="marquee-window">
+        <div class="marquee-track">
+          <ul class="marquee-list" aria-label="Design and development skills">
+            <li>Web Development</li>
+            <li>Web Design</li>
+            <li>Front-End Development</li>
+            <li>UI/UX Design</li>
+            <li>HTML · CSS · JavaScript</li>
+            <li>Figma</li>
+          </ul>
+          <ul class="marquee-list marquee-copy" aria-hidden="true">
+            <li>Web Development</li>
+            <li>Web Design</li>
+            <li>Front-End Development</li>
+            <li>UI/UX Design</li>
+            <li>HTML · CSS · JavaScript</li>
+            <li>Figma</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero wrap" id="about" aria-labelledby="intro-title">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span> Web design &amp; development</p>
-      <h1 id="intro-title">Hi, I’m Dilasa<span>.</span></h1>
+      <p class="eyebrow">About me</p>
+      <h2 class="intro-heading" id="intro-title">Hi, I’m Dilasa<span>.</span></h2>
       <p class="hero-statement">I design and build websites that make information easier to find and use.</p>
       <p>I study Web Design and Development at UA Little Rock and minor in Information Technology. I enjoy figuring out where people get stuck on a website, then using design and front-end development to make the next step clearer. I’m working toward a career in UX/UI design.</p>
       <div class="actions">
-        <a class="button" href="work.html">Explore my work</a>
+        <a class="button" href="about.html">Read more about me</a>
         <a class="text-link" href="https://www.linkedin.com/in/dilasay/">Find me on LinkedIn</a>
       </div>
     </div>
     <figure class="hero-photo">
       <div class="portrait-frame">
-        <img src="assets/dilasa-yaman.jpeg" width="945" height="1024" alt="Dilasa Yaman">
+        <img src="assets/dilasa-yaman-headshot.webp" width="900" height="1349" alt="Dilasa Yaman">
       </div>
       <figcaption>Little Rock, Arkansas</figcaption>
     </figure>
@@ -52,7 +85,7 @@
   <section class="selected" aria-labelledby="selected-title">
     <div class="wrap">
       <div class="section-heading">
-        <div><h2 id="selected-title">My Recent Projects </h2></div>
+        <div><h2 id="selected-title">My Recent Projects</h2></div>
         <a class="text-link" href="work.html">View all projects</a>
       </div>
       <div class="feature-grid">
@@ -77,6 +110,43 @@
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap skills" aria-labelledby="skills-title">
+    <div class="section-heading">
+      <h2 id="skills-title">Skills</h2>
+      <a class="text-link" href="resume.html">View my résumé</a>
+    </div>
+    <div class="skills-grid">
+      <article class="skill-card">
+        <h3>Design</h3>
+        <ul class="skill-list">
+          <li>Figma</li>
+          <li>Wireframing</li>
+          <li>Prototyping</li>
+          <li>Visual hierarchy</li>
+        </ul>
+      </article>
+      <article class="skill-card">
+        <h3>Front-End Development</h3>
+        <ul class="skill-list">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Responsive layouts</li>
+          <li>Git &amp; GitHub</li>
+        </ul>
+      </article>
+      <article class="skill-card">
+        <h3>Website Management</h3>
+        <ul class="skill-list">
+          <li>WordPress</li>
+          <li>Content updates</li>
+          <li>Hosting &amp; domains</li>
+          <li>Troubleshooting</li>
+        </ul>
+      </article>
     </div>
   </section>
 </main>
