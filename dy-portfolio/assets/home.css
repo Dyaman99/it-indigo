@@ -97,3 +97,16 @@
     transform: rotate(45deg);
   }
 }
+
+.recent-project-grid {
+  display: grid;
+  gap: 1.2rem;
+}
+
+@media (min-width: 42rem) {
+  .recent-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .recent-project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
