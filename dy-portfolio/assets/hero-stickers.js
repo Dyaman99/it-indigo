@@ -6,130 +6,130 @@
 
   const icons = ['cursor', 'tea', 'code', 'notebook', 'browser', 'coffee',
     'pen', 'terminal', 'swatches', 'keyboard', 'puzzle'];
-  const copy = [...hero.querySelectorAll('.landing-inner p, .landing-inner a')];
+  const copy = [heading, ...hero.querySelectorAll('.landing-inner p, .landing-inner a')];
   const layer = document.createElement('div');
   layer.className = 'hero-sticker-layer';
   layer.setAttribute('aria-hidden', 'true');
   hero.append(layer);
 
   const active = new Map();
+  const maxStickers = 8;
   let index = 0;
-  let lastPoint;
+  let previous;
+  let remaining = 0;
   let frame = 0;
   let pointer;
   let sprite;
 
+  function preloadSprite() {
+    if (!motion.matches || sprite) return;
+    sprite = new Image();
+    sprite.src = new URL('assets/hero-stickers.webp', document.baseURI).href;
+  }
+
+  function removeSticker(sticker) {
+    active.get(sticker).cancel();
+    active.delete(sticker);
+    sticker.remove();
+  }
+
   function clearTrail() {
     cancelAnimationFrame(frame);
     frame = 0;
-    for (const [sticker, entry] of active) {
-      entry.animation.cancel();
-      sticker.remove();
-    }
-    active.clear();
-    lastPoint = undefined;
+    for (const sticker of active.keys()) removeSticker(sticker);
+    previous = undefined;
+    remaining = 0;
   }
 
-  function textBounds(element) {
+  function textAreas() {
     const range = document.createRange();
-    range.selectNodeContents(element);
-    return range.getBoundingClientRect();
+    return copy.flatMap(element => {
+      if (element.matches('a')) return [element.getBoundingClientRect()];
+      range.selectNodeContents(element);
+      return [...range.getClientRects()];
+    });
   }
 
-  function nearestSpace(point, bounds, title, size) {
-    const radius = size / 2 + 7;
-    const gap = radius + 11;
-    const protectedCopy = copy.map(element => element.matches('a')
-      ? element.getBoundingClientRect() : textBounds(element));
-    const obstacles = [title, ...protectedCopy];
-    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-    const left = title.left - gap;
-    const right = title.right + gap;
-    const above = title.top - gap;
-    const below = title.bottom + gap;
-    const alongTitle = clamp(point.y, title.top - 18, title.bottom + 18);
-    const fence = [clamp(point.x, title.left, title.right)];
-
-    for (const area of protectedCopy) {
-      fence.push(area.left - gap, area.right + gap);
-    }
-
-    const candidates = [
-      { x: Math.min(point.x - 12, left), y: alongTitle, dx: -6, dy: 0 },
-      { x: Math.max(point.x + 12, right), y: alongTitle, dx: 6, dy: 0 },
-    ];
-    for (const x of fence) {
-      candidates.push({ x, y: above, dx: 0, dy: -6 }, { x, y: below, dx: 0, dy: 6 });
-    }
-
-    return candidates
-      .filter(({ x, y }) =>
-        x >= bounds.left + gap && x <= bounds.right - gap &&
-        y >= bounds.top + gap && y <= bounds.bottom - gap &&
-        obstacles.every(rect => x <= rect.left - gap || x >= rect.right + gap ||
-          y <= rect.top - gap || y >= rect.bottom + gap) &&
-        [...active.values()].every(previous => Math.hypot(x - previous.x, y - previous.y) >= size * .62))
-      .sort((first, second) => Math.hypot(first.x - point.x, first.y - point.y) -
-        Math.hypot(second.x - point.x, second.y - point.y))[0];
-  }
-
-  function drawSticker(time) {
-    frame = 0;
-    if (!motion.matches) return;
-
-    const title = textBounds(heading);
-    const bounds = hero.getBoundingClientRect();
-    const horizontalBand = Math.min(106, bounds.width * .10);
-    const { x, y } = pointer;
-    if (x < title.left - horizontalBand || x > title.right + horizontalBand ||
-      y < title.top - 45 || y > title.bottom + 45) {
-      clearTrail();
-      return;
-    }
-
-    if (active.size >= 3 || (lastPoint && (time - lastPoint.time < 115 ||
-      Math.hypot(x - lastPoint.x, y - lastPoint.y) < 44))) return;
-
-    const sizes = [1, .88, .96, .82];
-    const size = Math.round(Math.min(92, Math.max(54, bounds.width * .067)) * sizes[index % sizes.length]);
-    const position = nearestSpace(pointer, bounds, title, size);
-    if (!position) return;
-
+  function addSticker(x, y, size, areas) {
+    if (active.size >= maxStickers) removeSticker(active.keys().next().value);
+    const radius = size / 2;
+    const overText = areas.some(rect => x + radius > rect.left && x - radius < rect.right &&
+      y + radius > rect.top && y - radius < rect.bottom);
+    const opacity = overText ? .58 : .96;
     const sticker = document.createElement('span');
     sticker.className = 'hero-sticker';
     sticker.style.setProperty('--sticker-size', size + 'px');
-    sticker.style.left = (position.x - bounds.left) + 'px';
-    sticker.style.top = (position.y - bounds.top) + 'px';
+    sticker.style.left = x + 'px';
+    sticker.style.top = y + 'px';
 
     const art = document.createElement('span');
     art.className = 'hero-sticker-art';
     art.dataset.icon = icons[index % icons.length];
     sticker.append(art);
     layer.append(sticker);
+    index += 1;
 
     const animation = sticker.animate([
-      { opacity: 0, transform: 'scale(.84)', offset: 0 },
-      { opacity: 1, transform: 'scale(1)', offset: .2 },
-      { opacity: .88, transform: 'scale(1)', offset: .45 },
-      { opacity: 0, transform: 'translate(' + position.dx + 'px,' + position.dy + 'px) scale(.96)' },
-    ], { duration: 760, easing: 'ease-out' });
-    active.set(sticker, { x: position.x, y: position.y, animation });
-    animation.onfinish = () => {
-      active.delete(sticker);
-      sticker.remove();
-    };
-    lastPoint = { x, y, time };
-    index += 1;
+      { opacity: opacity * .82, transform: 'scale(.9)', offset: 0 },
+      { opacity, transform: 'scale(1)', offset: .12 },
+      { opacity: opacity * .72, transform: 'scale(1)', offset: .4 },
+      { opacity: 0, transform: 'scale(.91)', offset: 1 },
+    ], { duration: 610, easing: 'ease-out' });
+    active.set(sticker, animation);
+    animation.onfinish = () => removeSticker(sticker);
   }
 
+  function drawTrail() {
+    frame = 0;
+    const bounds = hero.getBoundingClientRect();
+    const side = Math.min(136, Math.max(22, Math.round(bounds.width * .07)));
+    const edge = 22;
+    const point = { x: pointer.x - bounds.left, y: pointer.y - bounds.top };
+    if (!motion.matches || point.x < side || point.x > bounds.width - side ||
+      point.y < edge || point.y > bounds.height - edge) {
+      clearTrail();
+      return;
+    }
+
+    const size = Math.round(Math.min(66, Math.max(48, bounds.width * .055)));
+    const step = Math.round(size * .53);
+    if (!previous) {
+      // Keep the stickers inside the same inset that activates the effect.
+      layer.style.clipPath = 'inset(' + edge + 'px ' + side + 'px)';
+      addSticker(point.x, point.y, size, textAreas().map(toLocal));
+      previous = point;
+      remaining = step;
+      return;
+    }
+
+    const dx = point.x - previous.x;
+    const dy = point.y - previous.y;
+    const distance = Math.hypot(dx, dy);
+    if (distance >= remaining) {
+      // Fill gaps between pointer samples. For a fast jump, keep the newest stamps.
+      const count = 1 + Math.floor((distance - remaining) / step);
+      const areas = textAreas().map(toLocal);
+      for (let stamp = Math.max(0, count - maxStickers); stamp < count; stamp += 1) {
+        const progress = (remaining + stamp * step) / distance;
+        addSticker(previous.x + dx * progress, previous.y + dy * progress, size, areas);
+      }
+      remaining += count * step;
+    }
+    remaining -= distance;
+    previous = point;
+
+    function toLocal(rect) {
+      return { left: rect.left - bounds.left, right: rect.right - bounds.left,
+        top: rect.top - bounds.top, bottom: rect.bottom - bounds.top };
+    }
+  }
+
+  preloadSprite();
   hero.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || !motion.matches) return;
-    if (!sprite) {
-      sprite = new Image();
-      sprite.src = new URL('assets/hero-stickers.webp', document.baseURI).href;
-    }
+    preloadSprite();
     pointer = { x: event.clientX, y: event.clientY };
-    if (!frame) frame = requestAnimationFrame(drawSticker);
+    if (!frame) frame = requestAnimationFrame(drawTrail);
   }, { passive: true });
   hero.addEventListener('pointerleave', clearTrail);
   hero.addEventListener('pointercancel', clearTrail);
