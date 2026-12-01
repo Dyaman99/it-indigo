@@ -22,6 +22,8 @@
   display: grid;
   gap: .15rem;
   margin: 1.3rem 0 1.5rem;
+  border-inline-start: 3px solid var(--apricot);
+  padding-inline-start: .85rem;
 }
 
 .web-project-role dt { font-weight: 700; }

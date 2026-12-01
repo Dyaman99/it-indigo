@@ -43,22 +43,12 @@
 
 .contact-cta .button, .contact-submit { border-radius: 999px; }
 .contact-cta .button span { margin-left: .4em; }
-
-.contact-cta .button:not(.button-outline) {
-  background: var(--apricot);
-  color: var(--plum);
-}
-
-.contact-cta .button:not(.button-outline):hover {
-  background: var(--plum);
-  color: var(--cream);
-}
 .contact-cta .button-outline {
   border: 1px solid var(--plum);
   background: transparent;
   color: var(--plum);
 }
-.contact-cta .button-outline:hover { background: var(--plum); color: var(--cream); }
+.contact-cta .button-outline:hover { background: var(--apricot); }
 
 .contact-page {
   padding-block: clamp(3rem, 7vw, 6.5rem);
