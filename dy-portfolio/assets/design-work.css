@@ -1,0 +1,44 @@
+#visual .design-art-preview {
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+}
+
+.design-title .back-link {
+  display: inline-block;
+  margin-bottom: 1.6rem;
+}
+
+.design-gallery {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.design-gallery figure {
+  width: 100%;
+  margin: 0;
+}
+
+.design-gallery .portrait-artwork {
+  max-width: 38rem;
+  margin-inline: auto;
+}
+
+.design-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: #fff;
+}
+
+.design-gallery figcaption {
+  margin-top: .7rem;
+  color: var(--muted);
+}
+
+.design-credit {
+  color: var(--muted);
+  margin-top: 1.5rem;
+}
