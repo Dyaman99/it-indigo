@@ -34,7 +34,9 @@
   letter-spacing: -.068em;
 }
 
-.intro-heading span { color: #9f4c37; }
+.intro-heading span { color: var(--apricot); }
+
+.skills .skill-card { border-top: 3px solid var(--apricot); }
 
 .skills-marquee {
   display: flex;

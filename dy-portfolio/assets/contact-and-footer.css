@@ -22,7 +22,7 @@
 
 .contact-cta {
   padding-block: clamp(3.75rem, 8vw, 7rem);
-  background: var(--apricot);
+  background: var(--lavender);
   text-align: center;
 }
 
@@ -43,6 +43,16 @@
 
 .contact-cta .button, .contact-submit { border-radius: 999px; }
 .contact-cta .button span { margin-left: .4em; }
+
+.contact-cta .button:not(.button-outline) {
+  background: var(--apricot);
+  color: var(--plum);
+}
+
+.contact-cta .button:not(.button-outline):hover {
+  background: var(--plum);
+  color: var(--cream);
+}
 .contact-cta .button-outline {
   border: 1px solid var(--plum);
   background: transparent;
