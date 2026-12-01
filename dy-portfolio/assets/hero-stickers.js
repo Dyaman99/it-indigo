@@ -93,7 +93,7 @@
 
     const baseSize = Math.round(Math.min(66, Math.max(48, bounds.width * .055)));
     const size = Math.ceil(baseSize * 1.4);
-    const step = 40;
+    const step = 60;
     if (!previous) {
       // Keep the stickers inside the same inset that activates the effect.
       layer.style.clipPath = 'inset(' + edge + 'px ' + side + 'px)';
